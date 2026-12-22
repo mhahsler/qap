@@ -17,13 +17,12 @@ qap.obj(A, B, o)
 - A:
 
   A numeric matrix of flows between facilities. For `qap()`, it must be
-  at least 2 by 2, symmetric, nonnegative, and finite.
+  at least 2 by 2, symmetric and finite.
 
 - B:
 
   A numeric matrix of distances between locations. For `qap()`, it must
-  have the same dimensions as `A` and be symmetric, nonnegative, and
-  finite.
+  have the same dimensions as `A` and be symmetric and finite.
 
 - method:
 
@@ -226,11 +225,11 @@ a <- qap(p$A, p$B, method = "RoTS", rep = 5, verbose = TRUE)
 #> Robust tabu search by Taillard.
 #> Parameters: n = 12, rep = 5, iter = 1200, tenure = 12, aspiration = 720
 #>   rep   best_obj  current_obj  best_iter   aspired     time
-#>     1       1652         1652         26         1   0.001s
+#>     1       1652         1652         26         1   0.002s
 #>     2       1652         1660         89         2   0.001s
 #>     3       1652         1652        837         3   0.001s
 #>     4       1652         1652         12         0   0.001s
-#>     5       1652         1652         45         3   0.000s
+#>     5       1652         1652         45         3   0.002s
 a
 #>  [1]  3 10 11  2 12  5  6  7  8  1  4  9
 #> attr(,"obj")
