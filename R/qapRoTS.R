@@ -5,8 +5,7 @@
 qapRoTS <- function(A, B, rep = 1L, iter = 100L * nrow(A),
                     tenure = nrow(A), aspiration = 5 * nrow(A)^2,
                     verbose = FALSE) {
-  matrices <- validate_qap_matrices(A, B, min_n = 2L, symmetric = TRUE,
-                                    nonnegative = TRUE)
+  matrices <- validate_qap_matrices(A, B, min_n = 2L, symmetric = TRUE)
   A <- matrices$A
   B <- matrices$B
 

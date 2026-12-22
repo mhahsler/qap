@@ -40,18 +40,20 @@ c *** *****************************************************************
 c       Initialize R RNG
       CALL getrngstate()
 
-c  evaluate mean t of objective function value
+c  start temperature: scale of the objective function value. 
+c  Modification by MFH (12/22/26): Absolute
+c  values are used so that the temperature is nonnegative also for
+c  matrices with negative entries.
       ia = 0
       ib = 0
       do i=1,n
          do j=1,n
-            ia = ia + a(i,j)
-            ib = ib + b(i,j)
+            ia = ia + abs(a(i,j))
+            ib = ib + abs(b(i,j))
          end do
       end do
       t = ia / DBLE(n*n-n)
       t = t * ib
-      ibest = t
 
 c  set local variables for t,miter and random number generator
       t1 = t
@@ -62,6 +64,12 @@ c  evaluate obj. function value corresponding to perm
          do j = 1,n
             ol = ol + a(i,j) * b(perm(i),perm(j))
          end do
+      end do
+
+c  the starting permutation is the best solution found so far
+      ibest = ol
+      do i = 1,n
+         ope(i) = perm(i)
       end do
 
   300 continue
@@ -108,7 +116,9 @@ c  if obj. function value decreases, perform transposition
          if (delta .le. 0) goto 700
 c  generate random variable x and compare with probability p
 c  for delta to be accepted
-         if (delta/t1 .gt. 10) then
+         if (t1 .le. 0) then
+             p = 0
+         else if (delta/t1 .gt. 10) then
              p = 0
          else
              p = exp(-delta/t1)

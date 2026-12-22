@@ -1,3 +1,10 @@
+gtools_perms <- function(n) {
+  if(n == 1L) return(matrix(1L, 1, 1))
+  p <- gtools_perms(n - 1L)
+  do.call(rbind, lapply(seq_len(n), function(i)
+    cbind(i, matrix(seq_len(n)[-i][p], nrow(p)))))
+}
+
 test_that("the solver returns a valid assignment and objective", {
   p <- read_qaplib(system.file("qaplib", "had12.dat", package = "qap"))
   set.seed(42)
@@ -37,7 +44,20 @@ test_that("qap rejects unsupported matrix input", {
   expect_error(qap(matrix(NA_real_, 2, 2), B), "finite")
   expect_error(qap(matrix(Inf, 2, 2), B), "finite")
   expect_error(qap(matrix(c(0, 1, 2, 0), 2), B), "symmetric")
-  expect_error(qap(matrix(c(0, -1, -1, 0), 2), B), "nonnegative")
+})
+
+test_that("qap accepts matrices with negative entries", {
+  set.seed(1)
+  n <- 6
+  A <- matrix(round(rnorm(n * n, sd = 5)), n); A <- A + t(A)
+  B <- matrix(round(rnorm(n * n, sd = 5)), n); B <- B + t(B)
+  best <- min(apply(gtools_perms(n), 1, function(o) qap.obj(A, B, o)))
+
+  for(method in c("SA", "RoTS")) {
+    o <- qap(A, B, method = method, rep = 5)
+    expect_equal(attr(o, "obj"), qap.obj(A, B, o))
+    expect_equal(attr(o, "obj"), best)
+  }
 })
 
 test_that("qap validates solver settings before calling Fortran", {

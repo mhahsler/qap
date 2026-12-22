@@ -1,3 +1,8 @@
+# qap 0.2.1 (unreleased)
+
+* `qap()` now accepts matrices with negative entries. The simulated annealing start temperature no longer assumes nonnegative values.
+* the search always returns the best solution found, including the starting permutation.
+
 # qap 0.2.0 (2026-11-13)
 
 * Added the robust tabu search heuristic of Taillard (1991) as `qap(method = "RoTS")`.

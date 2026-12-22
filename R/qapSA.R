@@ -5,8 +5,7 @@
 
 qapSA <- function(A, B, rep = 1L, miter = 2*nrow(A), fiter = 1.1, ft = .5,
    maxsteps = 50L, verbose = FALSE) {
-  matrices <- validate_qap_matrices(A, B, min_n = 2L, symmetric = TRUE,
-                                    nonnegative = TRUE)
+  matrices <- validate_qap_matrices(A, B, min_n = 2L, symmetric = TRUE)
   A <- matrices$A
   B <- matrices$B
 

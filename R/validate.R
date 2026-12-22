@@ -1,5 +1,4 @@
-validate_qap_matrices <- function(A, B, min_n = 1L, symmetric = FALSE,
-                                  nonnegative = FALSE) {
+validate_qap_matrices <- function(A, B, min_n = 1L, symmetric = FALSE) {
   A <- as.matrix(A)
   B <- as.matrix(B)
 
@@ -17,9 +16,6 @@ validate_qap_matrices <- function(A, B, min_n = 1L, symmetric = FALSE,
 
   if(symmetric && (!isSymmetric(A) || !isSymmetric(B)))
     stop("A and B must be symmetric.", call. = FALSE)
-
-  if(nonnegative && (any(A < 0) || any(B < 0)))
-    stop("A and B must contain only nonnegative values.", call. = FALSE)
 
   list(A = unname(A), B = unname(B))
 }

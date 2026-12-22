@@ -4,10 +4,9 @@
 #' robust tabu search heuristic. [qap.obj()] calculates the objective value of an assignment.
 #'
 #' @param A A numeric matrix of flows between facilities. For `qap()`, it
-#'   must be at least 2 by 2, symmetric, nonnegative, and finite.
+#'   must be at least 2 by 2, symmetric and finite.
 #' @param B A numeric matrix of distances between locations. For `qap()`, it
-#'   must have the same dimensions as `A` and be symmetric, nonnegative, and
-#'   finite.
+#'   must have the same dimensions as `A` and be symmetric and finite.
 #' @param method Solver name: `"SA"` (simulated annealing, the default) or
 #'   `"RoTS"` (robust tabu search).
 #' @param ... Additional arguments passed to the selected solver.

@@ -11,11 +11,10 @@ qap.obj(A, B, o)
 }
 \arguments{
 \item{A}{A numeric matrix of flows between facilities. For \code{qap()}, it
-must be at least 2 by 2, symmetric, nonnegative, and finite.}
+must be at least 2 by 2, symmetric and finite.}
 
 \item{B}{A numeric matrix of distances between locations. For \code{qap()}, it
-must have the same dimensions as \code{A} and be symmetric, nonnegative, and
-finite.}
+must have the same dimensions as \code{A} and be symmetric and finite.}
 
 \item{method}{Solver name: \code{"SA"} (simulated annealing, the default) or
 \code{"RoTS"} (robust tabu search).}
