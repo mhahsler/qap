@@ -41,11 +41,11 @@ qapSA <- function(A, B, rep = 1L, miter = 2*nrow(A), fiter = 1.1, ft = .5,
   ## we start with a random permutation in perm
   for(i in seq_len(rep)) {
     start <- proc.time()[["elapsed"]]
-    res <- .Fortran("qaph4", n = n, a = A, b = B,
+    res <- .Fortran(qaph4, n = n, a = A, b = B,
       miter = as.integer(miter), fiter = as.double(fiter),
       ft = as.double(ft), ope = integer(n), ol = double(1), perm = sample(n),
       maxsteps = as.integer(maxsteps), nsteps = integer(1),
-      tlast = double(1), PACKAGE = "qap")
+      tlast = double(1))
 
 
     if(res$ol < best_obj) {

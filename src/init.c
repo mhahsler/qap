@@ -28,4 +28,5 @@ void R_init_qap(DllInfo *dll)
 {
     R_registerRoutines(dll, NULL, CallEntries, FortranEntries, NULL);
     R_useDynamicSymbols(dll, FALSE);
+    R_forceSymbols(dll, TRUE);
 }

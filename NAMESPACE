@@ -3,4 +3,4 @@
 export(qap)
 export(qap.obj)
 export(read_qaplib)
-useDynLib(qap)
+useDynLib(qap, .registration = TRUE)

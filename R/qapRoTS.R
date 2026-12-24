@@ -36,8 +36,8 @@ qapRoTS <- function(A, B, rep = 1L, iter = 100L * nrow(A),
   ## each repetition starts from a random permutation
   for(i in seq_len(rep)) {
     start <- proc.time()[["elapsed"]]
-    res <- .Call("qap_rots", A, B, sample(n), iter, tenure,
-                 as.double(aspiration), PACKAGE = "qap")
+    res <- .Call(qap_rots, A, B, sample(n), iter, tenure,
+                 as.double(aspiration))
 
     if(res[[2L]] < best_obj) {
       best_obj <- res[[2L]]
