@@ -77,20 +77,21 @@
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>The <code>qap</code> package provides two heuristics for the
-quadratic assignment problem (QAP), selected with the
+<p>The <strong>qap</strong> package <span class="citation">(<a href="#ref-Hahsler2026qap">Hahsler 2026</a>)</span> provides two
+heuristics for the quadratic assignment problem (QAP), selected with the
 <code>method</code> argument of <code><a href="../reference/qap.html">qap()</a></code>:</p>
 <ul>
 <li>
-<code>"SA"</code>: the simulated annealing heuristic of Burkard and
-Rendl (1984), and</li>
+<code>"SA"</code>: the simulated annealing heuristic of <span class="citation">Burkard and Rendl (<a href="#ref-Burkard1984">1984</a>)</span>, and</li>
 <li>
-<code>"RoTS"</code>: the robust tabu search of Taillard (1991).</li>
+<code>"RoTS"</code>: the robust tabu search of <span class="citation">Taillard (<a href="#ref-Taillard1991">1991</a>)</span>.</li>
 </ul>
-<p>This vignette compares them on QAPLIB instances of increasing size,
-looking at the run time and at the quality of the solution. Quality is
-the percentage by which the objective value is above the known optimal
-(or best known) value stored with the instance.</p>
+<p>This vignette compares them on instances of increasing size from
+QAPLIB <span class="citation">(<a href="#ref-Burkard1997">Burkard et al.
+1997</a>)</span>, looking at the run time and at the quality of the
+solution. Quality is the percentage by which the objective value is
+above the known optimal (or best known) value stored with the
+instance.</p>
 <p>Run times depend on your machine and the results depend on the random
 seed, so your numbers will differ from those shown here. Each comparison
 below is a single seeded run on a small set of instances, so it
@@ -102,49 +103,72 @@ illustrates typical behavior rather than being a rigorous benchmark.</p>
 <div class="section level2">
 <h2 id="comparison">Comparison<a class="anchor" aria-label="anchor" href="#comparison"></a>
 </h2>
-<p>We solve instances with 30 to 100 facilities from QAPLib. Each method
-gets 3 random restarts and uses its default settings.</p>
+<p>To separate the effect of problem size from the effect of the
+instance family, we use two QAPLIB families that each come in several
+sizes:</p>
+<ul>
+<li>
+<code>tai*a</code>: Taillard’s instances with uniformly random flows
+and distances, and</li>
+<li>
+<code>sko*</code>: the structured instances of Skorin-Kapov, where
+distances are Manhattan distances between grid locations.</li>
+</ul>
+<p>Only symmetric instances can be used with <code><a href="../reference/qap.html">qap()</a></code>. Each
+method uses its default settings with 3 random restarts, and every
+instance is solved twice with different random numbers. We report the
+mean over these runs. For the larger instances the stored optimum is the
+best known value, so a gap is relative to that value.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">instances</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tai30a"</span>, <span class="st">"tai50a"</span>, <span class="st">"tai80a"</span>, <span class="st">"sko100a"</span><span class="op">)</span></span>
-<span><span class="va">reps</span> <span class="op">&lt;-</span> <span class="fl">3</span></span>
+<code class="sourceCode R"><span><span class="va">instances</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  instance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"tai"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">30</span>, <span class="fl">40</span>, <span class="fl">50</span>, <span class="fl">60</span>, <span class="fl">80</span>, <span class="fl">100</span><span class="op">)</span>, <span class="st">"a"</span><span class="op">)</span>,</span>
+<span>               <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"sko"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">42</span>, <span class="fl">49</span>, <span class="fl">56</span>, <span class="fl">64</span>, <span class="fl">72</span>, <span class="fl">81</span>, <span class="fl">90</span><span class="op">)</span><span class="op">)</span>, <span class="st">"sko100a"</span><span class="op">)</span>,</span>
+<span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tai*a"</span>, <span class="st">"sko*"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">reps</span> <span class="op">&lt;-</span> <span class="fl">3</span>  <span class="co"># restarts per run</span></span>
+<span><span class="va">runs</span> <span class="op">&lt;-</span> <span class="fl">2</span>  <span class="co"># independent runs per instance and method</span></span>
 <span></span>
-<span><span class="va">run</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p</span>, <span class="va">method</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/qap.html">qap</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">A</span>, <span class="va">p</span><span class="op">$</span><span class="va">B</span>, method <span class="op">=</span> <span class="va">method</span>, <span class="va">...</span><span class="op">)</span><span class="op">)</span><span class="op">[[</span><span class="st">"elapsed"</span><span class="op">]</span><span class="op">]</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>obj <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">a</span>, <span class="st">"obj"</span><span class="op">)</span><span class="op">)</span>, time <span class="op">=</span> <span class="va">time</span><span class="op">)</span></span>
+<span><span class="va">run</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p</span>, <span class="va">method</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">replicate</a></span><span class="op">(</span><span class="va">runs</span>, <span class="op">{</span></span>
+<span>    <span class="va">time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/qap.html">qap</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">A</span>, <span class="va">p</span><span class="op">$</span><span class="va">B</span>, method <span class="op">=</span> <span class="va">method</span>, rep <span class="op">=</span> <span class="va">reps</span><span class="op">)</span><span class="op">)</span><span class="op">[[</span><span class="st">"elapsed"</span><span class="op">]</span><span class="op">]</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>obj <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">a</span>, <span class="st">"obj"</span><span class="op">)</span><span class="op">)</span>, time <span class="op">=</span> <span class="va">time</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
-<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">instances</span>, <span class="kw">function</span><span class="op">(</span><span class="va">f</span><span class="op">)</span> <span class="op">{</span></span>
+<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">instances</span><span class="op">)</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">f</span> <span class="op">&lt;-</span> <span class="va">instances</span><span class="op">$</span><span class="va">instance</span><span class="op">[</span><span class="va">i</span><span class="op">]</span></span>
 <span>  <span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_qaplib.html">read_qaplib</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"qaplib"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">f</span>, <span class="st">".dat"</span><span class="op">)</span>, package <span class="op">=</span> <span class="st">"qap"</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">sa</span> <span class="op">&lt;-</span> <span class="fu">run</span><span class="op">(</span><span class="va">p</span>, <span class="st">"SA"</span>, rep <span class="op">=</span> <span class="va">reps</span><span class="op">)</span></span>
-<span>  <span class="va">ro</span> <span class="op">&lt;-</span> <span class="fu">run</span><span class="op">(</span><span class="va">p</span>, <span class="st">"RoTS"</span>, rep <span class="op">=</span> <span class="va">reps</span><span class="op">)</span></span>
+<span>  <span class="va">sa</span> <span class="op">&lt;-</span> <span class="fu">run</span><span class="op">(</span><span class="va">p</span>, <span class="st">"SA"</span><span class="op">)</span></span>
+<span>  <span class="va">ro</span> <span class="op">&lt;-</span> <span class="fu">run</span><span class="op">(</span><span class="va">p</span>, <span class="st">"RoTS"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>    instance <span class="op">=</span> <span class="va">f</span>,</span>
+<span>    family <span class="op">=</span> <span class="va">instances</span><span class="op">$</span><span class="va">family</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>,</span>
 <span>    n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">A</span><span class="op">)</span>,</span>
-<span>    opt <span class="op">=</span> <span class="va">p</span><span class="op">$</span><span class="va">opt</span>,</span>
-<span>    SA_gap <span class="op">=</span> <span class="op">(</span><span class="va">sa</span><span class="op">[[</span><span class="st">"obj"</span><span class="op">]</span><span class="op">]</span> <span class="op">-</span> <span class="va">p</span><span class="op">$</span><span class="va">opt</span><span class="op">)</span> <span class="op">/</span> <span class="va">p</span><span class="op">$</span><span class="va">opt</span> <span class="op">*</span> <span class="fl">100</span>,</span>
-<span>    RoTS_gap <span class="op">=</span> <span class="op">(</span><span class="va">ro</span><span class="op">[[</span><span class="st">"obj"</span><span class="op">]</span><span class="op">]</span> <span class="op">-</span> <span class="va">p</span><span class="op">$</span><span class="va">opt</span><span class="op">)</span> <span class="op">/</span> <span class="va">p</span><span class="op">$</span><span class="va">opt</span> <span class="op">*</span> <span class="fl">100</span>,</span>
-<span>    SA_time <span class="op">=</span> <span class="va">sa</span><span class="op">[[</span><span class="st">"time"</span><span class="op">]</span><span class="op">]</span>,</span>
-<span>    RoTS_time <span class="op">=</span> <span class="va">ro</span><span class="op">[[</span><span class="st">"time"</span><span class="op">]</span><span class="op">]</span></span>
+<span>    SA_gap <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">sa</span><span class="op">[</span>, <span class="st">"obj"</span><span class="op">]</span> <span class="op">-</span> <span class="va">p</span><span class="op">$</span><span class="va">opt</span><span class="op">)</span> <span class="op">/</span> <span class="va">p</span><span class="op">$</span><span class="va">opt</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span>,</span>
+<span>    RoTS_gap <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">ro</span><span class="op">[</span>, <span class="st">"obj"</span><span class="op">]</span> <span class="op">-</span> <span class="va">p</span><span class="op">$</span><span class="va">opt</span><span class="op">)</span> <span class="op">/</span> <span class="va">p</span><span class="op">$</span><span class="va">opt</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span>,</span>
+<span>    <span class="co"># system.time() resolves 1 ms; avoid zeros on the log scale</span></span>
+<span>    SA_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">sa</span><span class="op">[</span>, <span class="st">"time"</span><span class="op">]</span><span class="op">)</span>, <span class="fl">0.001</span><span class="op">)</span>,</span>
+<span>    RoTS_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">ro</span><span class="op">[</span>, <span class="st">"time"</span><span class="op">]</span><span class="op">)</span>, <span class="fl">0.001</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">res</span>, digits <span class="op">=</span> <span class="fl">3</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Instance"</span>, <span class="st">"n"</span>, <span class="st">"Optimum"</span>, <span class="st">"SA gap (%)"</span>, <span class="st">"RoTS gap (%)"</span>,</span>
+<span>  col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Instance"</span>, <span class="st">"Family"</span>, <span class="st">"n"</span>, <span class="st">"SA gap (%)"</span>, <span class="st">"RoTS gap (%)"</span>,</span>
 <span>                <span class="st">"SA time (s)"</span>, <span class="st">"RoTS time (s)"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
 <col width="12%">
+<col width="10%">
 <col width="5%">
-<col width="12%">
 <col width="15%">
 <col width="18%">
-<col width="16%">
-<col width="19%">
+<col width="17%">
+<col width="20%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">Instance</th>
+<th align="left">Family</th>
 <th align="right">n</th>
-<th align="right">Optimum</th>
 <th align="right">SA gap (%)</th>
 <th align="right">RoTS gap (%)</th>
 <th align="right">SA time (s)</th>
@@ -152,64 +176,196 @@ gets 3 random restarts and uses its default settings.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
+<td align="left">tai20a</td>
+<td align="left">tai*a</td>
+<td align="right">20</td>
+<td align="right">4.525</td>
+<td align="right">0.283</td>
+<td align="right">0.002</td>
+<td align="right">0.019</td>
+</tr>
+<tr class="even">
 <td align="left">tai30a</td>
+<td align="left">tai*a</td>
 <td align="right">30</td>
-<td align="right">1818146</td>
-<td align="right">4.495</td>
-<td align="right">0.000</td>
-<td align="right">0.003</td>
-<td align="right">0.068</td>
+<td align="right">5.093</td>
+<td align="right">0.635</td>
+<td align="right">0.001</td>
+<td align="right">0.066</td>
+</tr>
+<tr class="odd">
+<td align="left">tai40a</td>
+<td align="left">tai*a</td>
+<td align="right">40</td>
+<td align="right">4.374</td>
+<td align="right">1.139</td>
+<td align="right">0.001</td>
+<td align="right">0.149</td>
 </tr>
 <tr class="even">
 <td align="left">tai50a</td>
+<td align="left">tai*a</td>
 <td align="right">50</td>
-<td align="right">4938796</td>
-<td align="right">5.799</td>
-<td align="right">1.475</td>
-<td align="right">0.003</td>
-<td align="right">0.306</td>
+<td align="right">5.478</td>
+<td align="right">1.508</td>
+<td align="right">0.002</td>
+<td align="right">0.282</td>
 </tr>
 <tr class="odd">
-<td align="left">tai80a</td>
-<td align="right">80</td>
-<td align="right">13499184</td>
-<td align="right">4.147</td>
-<td align="right">1.370</td>
-<td align="right">0.009</td>
-<td align="right">1.333</td>
+<td align="left">tai60a</td>
+<td align="left">tai*a</td>
+<td align="right">60</td>
+<td align="right">4.530</td>
+<td align="right">1.596</td>
+<td align="right">0.004</td>
+<td align="right">0.488</td>
 </tr>
 <tr class="even">
-<td align="left">sko100a</td>
+<td align="left">tai80a</td>
+<td align="left">tai*a</td>
+<td align="right">80</td>
+<td align="right">4.135</td>
+<td align="right">1.535</td>
+<td align="right">0.008</td>
+<td align="right">1.144</td>
+</tr>
+<tr class="odd">
+<td align="left">tai100a</td>
+<td align="left">tai*a</td>
 <td align="right">100</td>
-<td align="right">152002</td>
-<td align="right">1.457</td>
-<td align="right">0.141</td>
-<td align="right">0.034</td>
-<td align="right">2.556</td>
+<td align="right">3.314</td>
+<td align="right">1.278</td>
+<td align="right">0.023</td>
+<td align="right">2.216</td>
+</tr>
+<tr class="even">
+<td align="left">sko42</td>
+<td align="left">sko*</td>
+<td align="right">42</td>
+<td align="right">2.214</td>
+<td align="right">0.025</td>
+<td align="right">0.002</td>
+<td align="right">0.172</td>
+</tr>
+<tr class="odd">
+<td align="left">sko49</td>
+<td align="left">sko*</td>
+<td align="right">49</td>
+<td align="right">2.741</td>
+<td align="right">0.098</td>
+<td align="right">0.003</td>
+<td align="right">0.268</td>
+</tr>
+<tr class="even">
+<td align="left">sko56</td>
+<td align="left">sko*</td>
+<td align="right">56</td>
+<td align="right">2.017</td>
+<td align="right">0.232</td>
+<td align="right">0.005</td>
+<td align="right">0.397</td>
+</tr>
+<tr class="odd">
+<td align="left">sko64</td>
+<td align="left">sko*</td>
+<td align="right">64</td>
+<td align="right">2.612</td>
+<td align="right">0.118</td>
+<td align="right">0.006</td>
+<td align="right">0.603</td>
+</tr>
+<tr class="even">
+<td align="left">sko72</td>
+<td align="left">sko*</td>
+<td align="right">72</td>
+<td align="right">1.938</td>
+<td align="right">0.234</td>
+<td align="right">0.011</td>
+<td align="right">0.836</td>
+</tr>
+<tr class="odd">
+<td align="left">sko81</td>
+<td align="left">sko*</td>
+<td align="right">81</td>
+<td align="right">1.458</td>
+<td align="right">0.214</td>
+<td align="right">0.019</td>
+<td align="right">1.180</td>
+</tr>
+<tr class="even">
+<td align="left">sko90</td>
+<td align="left">sko*</td>
+<td align="right">90</td>
+<td align="right">1.354</td>
+<td align="right">0.171</td>
+<td align="right">0.021</td>
+<td align="right">1.619</td>
+</tr>
+<tr class="odd">
+<td align="left">sko100a</td>
+<td align="left">sko*</td>
+<td align="right">100</td>
+<td align="right">1.377</td>
+<td align="right">0.208</td>
+<td align="right">0.031</td>
+<td align="right">2.213</td>
 </tr>
 </tbody>
 </table>
+<p>Run times are means over the runs for all restarts of one call to
+<code><a href="../reference/qap.html">qap()</a></code>. Times below 1 ms are shown as 1 ms.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/matplot.html" class="external-link">matplot</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">n</span>, <span class="va">res</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SA_gap"</span>, <span class="st">"RoTS_gap"</span><span class="op">)</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"b"</span>, pch <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>,</span>
-<span>        lty <span class="op">=</span> <span class="fl">1</span>, col <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, xlab <span class="op">=</span> <span class="st">"n"</span>, ylab <span class="op">=</span> <span class="st">"gap above optimum (%)"</span>,</span>
-<span>        main <span class="op">=</span> <span class="st">"Solution quality"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"topleft"</span>, legend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SA"</span>, <span class="st">"RoTS"</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, col <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, lty <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/matplot.html" class="external-link">matplot</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">n</span>, <span class="va">res</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SA_time"</span>, <span class="st">"RoTS_time"</span><span class="op">)</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"b"</span>, pch <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>,</span>
-<span>        lty <span class="op">=</span> <span class="fl">1</span>, col <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, log <span class="op">=</span> <span class="st">"y"</span>, xlab <span class="op">=</span> <span class="st">"n"</span>, ylab <span class="op">=</span> <span class="st">"seconds"</span>,</span>
-<span>        main <span class="op">=</span> <span class="st">"Run time"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="comparing_methods_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="Solution gap and run time of both solvers by instance size." width="672"></p>
+<span><span class="va">cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>SA <span class="op">=</span> <span class="fl">1</span>, RoTS <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">pchs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tai*a"</span> <span class="op">=</span> <span class="fl">1</span>, <span class="st">"sko*"</span> <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">ltys</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tai*a"</span> <span class="op">=</span> <span class="fl">1</span>, <span class="st">"sko*"</span> <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">plot_by_size</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">what</span>, <span class="va">ylab</span>, <span class="va">main</span>, <span class="va">log</span> <span class="op">=</span> <span class="st">""</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">cols</span><span class="op">)</span>, <span class="st">"_"</span>, <span class="va">what</span><span class="op">)</span></span>
+<span>  <span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">res</span><span class="op">[</span>, <span class="va">y</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="co"># leave headroom at the top for the legend</span></span>
+<span>  <span class="va">r</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="va">log</span> <span class="op">==</span> <span class="st">"y"</span><span class="op">)</span> <span class="va">r</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">*</span> <span class="op">(</span><span class="va">r</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">/</span> <span class="va">r</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">^</span><span class="fl">0.35</span> <span class="kw">else</span> <span class="va">r</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">+</span> <span class="fl">0.35</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/diff.html" class="external-link">diff</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">n</span><span class="op">)</span>, <span class="va">r</span>, type <span class="op">=</span> <span class="st">"n"</span>, log <span class="op">=</span> <span class="va">log</span>,</span>
+<span>       xlab <span class="op">=</span> <span class="st">"n"</span>, ylab <span class="op">=</span> <span class="va">ylab</span>, main <span class="op">=</span> <span class="va">main</span><span class="op">)</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">fam</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">pchs</span><span class="op">)</span><span class="op">)</span> <span class="kw">for</span> <span class="op">(</span><span class="va">m</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">cols</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">d</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">[</span><span class="va">res</span><span class="op">$</span><span class="va">family</span> <span class="op">==</span> <span class="va">fam</span>, <span class="op">]</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">n</span>, <span class="va">d</span><span class="op">[[</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">m</span>, <span class="st">"_"</span>, <span class="va">what</span><span class="op">)</span><span class="op">]</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"b"</span>,</span>
+<span>          col <span class="op">=</span> <span class="va">cols</span><span class="op">[</span><span class="va">m</span><span class="op">]</span>, pch <span class="op">=</span> <span class="va">pchs</span><span class="op">[</span><span class="va">fam</span><span class="op">]</span>, lty <span class="op">=</span> <span class="va">ltys</span><span class="op">[</span><span class="va">fam</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"top"</span>, bty <span class="op">=</span> <span class="st">"n"</span>, cex <span class="op">=</span> <span class="fl">0.8</span>, ncol <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>         legend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SA"</span>, <span class="st">"tai*a"</span>, <span class="st">"RoTS"</span>, <span class="st">"sko*"</span><span class="op">)</span>,</span>
+<span>         col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">cols</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="fl">1</span>, <span class="va">cols</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="fl">1</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="va">pchs</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="cn">NA</span>, <span class="va">pchs</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>         lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="va">ltys</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="fl">1</span>, <span class="va">ltys</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu">plot_by_size</span><span class="op">(</span><span class="st">"gap"</span>, <span class="st">"gap above optimum (%)"</span>, <span class="st">"Solution quality"</span><span class="op">)</span></span>
+<span><span class="fu">plot_by_size</span><span class="op">(</span><span class="st">"time"</span>, <span class="st">"seconds (log scale)"</span>, <span class="st">"Run time"</span>, log <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="comparing_methods_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="Solution gap and run time (log scale) of both solvers by instance size for the tai*a and sko* families." width="672"></p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></code></pre></div>
-<p>Simulated annealing finishes much faster, but its solutions are
-typically further from the optimum. The solution can be modestly
-improved by tuning (increasing) <code>ft</code> and
-<code>maxsteps</code>.</p>
-<p>Robust tabu search spends more time and finds better solutions. Its
+<p>Simulated annealing finishes in milliseconds, even for 100
+facilities, and robust tabu search is roughly 50 to 300 times slower for
+30 or more facilities. The price is solution quality: SA is 1.4 to 5.5%
+above the optimum, while RoTS stays within about 1.6% on the random
+<code>tai*a</code> instances and within 0.3% on the structured
+<code>sko*</code> instances.</p>
+<p>The gap of SA does <strong>not</strong> grow with the problem size.
+On the random <code>tai*a</code> instances it fluctuates between 4 and
+5.5% for up to 60 facilities and is lower for the largest instances. On
+the <code>sko*</code> family it decreases from about 2.5% to about 1.4%.
+The gap of RoTS grows from the smallest <code>tai*a</code> instances to
+about 60 facilities and then levels off. With only two runs per instance
+the curves are noisy, so single-instance differences of a few tenths of
+a percent should not be over-interpreted. The difference between the two
+families is much larger than the effect of the size within a family: the
+structured <code>sko*</code> instances are easier for both heuristics
+than the random <code>tai*a</code> instances.</p>
+<p>The solution of SA can be modestly improved by tuning (increasing)
+<code>ft</code> and <code>maxsteps</code>.</p>
+<p>The run time of RoTS grows roughly cubically with <code>n</code>. Its
 cost per iteration grows with the number of swap moves, which is
 quadratic in <code>n</code>, and its default number of iterations grows
-linearly with <code>n</code>. Its run time therefore grows roughly
-cubically with <code>n</code>.</p>
+linearly with <code>n</code>.</p>
 <p>Larger QAPLIB instances such as <code>tai256c</code> (256 facilities)
 can be added to <code>instances</code>, but a single tabu search restart
 then takes tens of seconds, so we leave them out to keep this vignette
@@ -232,21 +388,32 @@ instances, and use <code><a href="https://rdrr.io/r/base/Random.html" class="ext
 reproducible.</li>
 </ul>
 </div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<ul>
-<li>Hahsler M (2026). <em>qap: Heuristics for the Quadratic Assignment
-Problem (QAP)</em>. <a href="doi:10.32614/CRAN.package.qap" class="uri">doi:10.32614/CRAN.package.qap</a> <a href="https://doi.org/10.32614/CRAN.package.qap" class="external-link uri">https://doi.org/10.32614/CRAN.package.qap</a>. R package
-version 0.2-1, <a href="https://CRAN.R-project.org/package=qap" class="external-link uri">https://CRAN.R-project.org/package=qap</a>.</li>
-<li>Burkard, R. E. and Rendl, F. (1984). A thermodynamically motivated
-simulation procedure for combinatorial optimization problems.
-<em>European Journal of Operational Research,</em> 17(2), 169-174. <a href="https://doi.org/10.1016/0377-2217(84)90231-5" class="external-link uri">https://doi.org/10.1016/0377-2217(84)90231-5</a>
-</li>
-<li>Taillard, E. (1991). Robust taboo search for the quadratic
-assignment problem. <em>Parallel Computing,</em> 17(4-5), 443-455. <a href="https://doi.org/10.1016/S0167-8191(05)80147-4" class="external-link uri">https://doi.org/10.1016/S0167-8191(05)80147-4</a>
-</li>
-</ul>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Burkard1997" class="csl-entry">
+Burkard, Rainer E., Stefan E. Karisch, and Franz Rendl. 1997.
+<span>“<span>QAPLIB</span> – a Quadratic Assignment Problem
+Library.”</span> <em>Journal of Global Optimization</em> 10 (4):
+391–403. <a href="https://doi.org/10.1023/A:1008293323270" class="external-link">https://doi.org/10.1023/A:1008293323270</a>.
+</div>
+<div id="ref-Burkard1984" class="csl-entry">
+Burkard, Rainer E., and Franz Rendl. 1984. <span>“A Thermodynamically
+Motivated Simulation Procedure for Combinatorial Optimization
+Problems.”</span> <em>European Journal of Operational Research</em> 17
+(2): 169–74. <a href="https://doi.org/10.1016/0377-2217(84)90231-5" class="external-link">https://doi.org/10.1016/0377-2217(84)90231-5</a>.
+</div>
+<div id="ref-Hahsler2026qap" class="csl-entry">
+Hahsler, Michael. 2026. <em>Qap: Heuristics for the Quadratic Assignment
+Problem (QAP)</em>. <a href="https://doi.org/10.32614/CRAN.package.qap" class="external-link">https://doi.org/10.32614/CRAN.package.qap</a>.
+</div>
+<div id="ref-Taillard1991" class="csl-entry">
+Taillard, Éric. 1991. <span>“Robust Taboo Search for the Quadratic
+Assignment Problem.”</span> <em>Parallel Computing</em> 17 (4–5):
+443–55. <a href="https://doi.org/10.1016/S0167-8191(05)80147-4" class="external-link">https://doi.org/10.1016/S0167-8191(05)80147-4</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

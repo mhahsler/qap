@@ -31,9 +31,15 @@ QAPLIB instances and solutions in its `qaplib` directory.
 
 ## References
 
+Burkard, R. E., Karisch, S. E., and Rendl, F. (1997). QAPLIB – A
+quadratic assignment problem library. *Journal of Global Optimization*,
+10(4), 391-403.
+[doi:10.1023/A:1008293323270](https://doi.org/10.1023/A%3A1008293323270)
+
 Burkard, R. E., Çela, E., Karisch, S. E., and Rendl, F. [QAPLIB: A
 Quadratic Assignment Problem
-Library](https://coral.ise.lehigh.edu/data-sets/qaplib/).
+Library](https://coral.ise.lehigh.edu/data-sets/qaplib/) (online
+library).
 
 ## Examples
 

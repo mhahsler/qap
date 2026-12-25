@@ -103,7 +103,9 @@ permutation,
 the objective can be written as</p>
 <p>$$\min_{X \in \Pi}\; \mathrm{tr}(AXB^TX^T)$$</p>
 <p>where \(\Pi\) is the set of all valid \(n \times n\) permutation matrices.
-Note that for symmetric distances, the distance matrix \(B\) does not need to be transposed.</p>
+Note that for symmetric distances, the distance matrix \(B\) does not need to be transposed.
+Entries of \(A\) and \(B\) may be negative; the objective is then still
+the sum of flows times distances, and the heuristics minimize it.</p>
 <p>The QAP originated as a facility location problem (Koopmans and Beckmann,
 1957) and also has applications in data analysis (Hubert and Schultz, 1976).
 It is NP-hard. Two heuristics are available.</p><div class="section">
@@ -265,8 +267,8 @@ Psychology</em>, 29(2), 190-241.
 <span class="r-out co"><span class="r-pr">#&gt;</span>   rep   best_obj  current_obj  best_iter   aspired     time</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     1       1652         1652         26         1   0.001s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     2       1652         1660         89         2   0.001s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     3       1652         1652        837         3   0.001s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     4       1652         1652         12         0   0.002s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     3       1652         1652        837         3   0.002s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     4       1652         1652         12         0   0.001s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     5       1652         1652         45         3   0.001s</span>
 <span class="r-in"><span><span class="va">a</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  3 10 11  2 12  5  6  7  8  1  4  9</span>

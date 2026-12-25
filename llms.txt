@@ -14,34 +14,36 @@ status](https://mhahsler.r-universe.dev/badges/qap)](https://mhahsler.r-universe
 This package implements heuristics for the [Quadratic Assignment Problem
 (QAP)](https://en.wikipedia.org/wiki/Quadratic_assignment_problem). The
 QAP was introduced as a facility location problem in operations research
-(Koopmans and Beckmann, 1957). It also has applications in data
-analysis, including cluster analysis and seriation (Hubert and Schultz,
-1976).
+([Koopmans and Beckmann 1957](#ref-Koopmans1957)). It also has
+applications in data analysis, including cluster analysis and seriation
+([Hubert and Schultz 1976](#ref-Hubert1976)).
 
 The problem is NP-hard, and the package implements two heuristics:
 
-- **Simulated annealing** described in Burkard and Rendl (1984)
-- **Robust tabu search** described in Taillard (1991)
+- **Simulated annealing** described in Burkard and Rendl
+  ([1984](#ref-Burkard1984))
+- **Robust tabu search** described in Taillard
+  ([1991](#ref-Taillard1991))
 
 The package also contains a copy of the problem instances and solutions
-from [QAPLIB](https://coral.ise.lehigh.edu/data-sets/qaplib/).
+from [QAPLIB](https://coral.ise.lehigh.edu/data-sets/qaplib/) ([Burkard,
+Karisch, and Rendl 1997](#ref-Burkard1997)).
 
 The following R packages use `qap`:
 [seriation](https://CRAN.R-project.org/package=seriation)
 
 To cite package ‘qap’ in publications use:
 
-> Hahsler M (2026). *qap: Heuristics for the Quadratic Assignment
+> Hahsler M (????). *qap: Heuristics for the Quadratic Assignment
 > Problem (QAP)*. <doi:10.32614/CRAN.package.qap>
-> <https://doi.org/10.32614/CRAN.package.qap>. R package version 0.2-0,
+> <https://doi.org/10.32614/CRAN.package.qap>. R package version 0.2-1,
 > <https://CRAN.R-project.org/package=qap>.
 
 ``` R
 @Manual{,
   title = {qap: Heuristics for the Quadratic Assignment Problem (QAP)},
   author = {Michael Hahsler},
-  year = {2026},
-  note = {R package version 0.2-0},
+  note = {R package version 0.2-1},
   url = {https://CRAN.R-project.org/package=qap},
   doi = {10.32614/CRAN.package.qap},
 }
@@ -57,7 +59,7 @@ install.packages("qap")
 ```
 
 **Current development version:** Install from
-[r-universe.](https://mhahsler.r-universe.dev/qap)
+[r-universe](https://mhahsler.r-universe.dev/qap) with
 
 ``` r
 
@@ -145,24 +147,28 @@ a
 
 ## References
 
-- Hahsler M (2026). *qap: Heuristics for the Quadratic Assignment
-  Problem (QAP)*. <doi:10.32614/CRAN.package.qap>
-  <https://doi.org/10.32614/CRAN.package.qap>. R package version 0.2-0,
-  <https://CRAN.R-project.org/package=qap>.
-- R.E. Burkard and F. Rendl (1984). A thermodynamically motivated
-  simulation procedure for combinatorial optimization problems.
-  *European Journal of Operational Research,* 17(2):169-174.
-  <https://doi.org/10.1016/0377-2217(84)90231-5>
-- Taillard, E. (1991). Robust taboo search for the quadratic assignment
-  problem. *Parallel Computing,* 17(4-5), 443-455.
-  <https://doi.org/10.1016/S0167-8191(05)80147-4>
-- Koopmans TC, Beckmann M (1957). Assignment problems and the location
-  of economic activities. *Econometrica* 25(1):53-76.
-  <https://doi.org/10.2307/1907742>
-- Hubert, L., and Schultz, J. (1976). Quadratic assignment as a general
-  data analysis strategy. *British Journal of Mathematical and
-  Statistical Psychology,* 29(2), 190–241.
-  <https://doi.org/10.1111/j.2044-8317.1976.tb00714.x>
+Burkard, Rainer E., Stefan E. Karisch, and Franz Rendl. 1997. “QAPLIB –
+a Quadratic Assignment Problem Library.” *Journal of Global
+Optimization* 10 (4): 391–403.
+<https://doi.org/10.1023/A:1008293323270>.
+
+Burkard, Rainer E., and Franz Rendl. 1984. “A Thermodynamically
+Motivated Simulation Procedure for Combinatorial Optimization Problems.”
+*European Journal of Operational Research* 17 (2): 169–74.
+<https://doi.org/10.1016/0377-2217(84)90231-5>.
+
+Hubert, Lawrence, and James Schultz. 1976. “Quadratic Assignment as a
+General Data Analysis Strategy.” *British Journal of Mathematical and
+Statistical Psychology* 29 (2): 190–241.
+<https://doi.org/10.1111/j.2044-8317.1976.tb00714.x>.
+
+Koopmans, Tjalling C., and Martin Beckmann. 1957. “Assignment Problems
+and the Location of Economic Activities.” *Econometrica* 25 (1): 53–76.
+<https://doi.org/10.2307/1907742>.
+
+Taillard, Éric. 1991. “Robust Taboo Search for the Quadratic Assignment
+Problem.” *Parallel Computing* 17 (4–5): 443–55.
+<https://doi.org/10.1016/S0167-8191(05)80147-4>.
 
 # Package index
 

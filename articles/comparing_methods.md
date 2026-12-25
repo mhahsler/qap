@@ -2,18 +2,21 @@
 
 ## Introduction
 
-The `qap` package provides two heuristics for the quadratic assignment
-problem (QAP), selected with the `method` argument of
+The **qap** package ([Hahsler 2026](#ref-Hahsler2026qap)) provides two
+heuristics for the quadratic assignment problem (QAP), selected with the
+`method` argument of
 [`qap()`](https://michael.hahsler.net/qap/reference/qap.md):
 
-- `"SA"`: the simulated annealing heuristic of Burkard and Rendl (1984),
-  and
-- `"RoTS"`: the robust tabu search of Taillard (1991).
+- `"SA"`: the simulated annealing heuristic of Burkard and Rendl
+  ([1984](#ref-Burkard1984)), and
+- `"RoTS"`: the robust tabu search of Taillard
+  ([1991](#ref-Taillard1991)).
 
-This vignette compares them on QAPLIB instances of increasing size,
-looking at the run time and at the quality of the solution. Quality is
-the percentage by which the objective value is above the known optimal
-(or best known) value stored with the instance.
+This vignette compares them on instances of increasing size from QAPLIB
+([Burkard et al. 1997](#ref-Burkard1997)), looking at the run time and
+at the quality of the solution. Quality is the percentage by which the
+objective value is above the known optimal (or best known) value stored
+with the instance.
 
 Run times depend on your machine and the results depend on the random
 seed, so your numbers will differ from those shown here. Each comparison
@@ -28,31 +31,52 @@ set.seed(2024)
 
 ## Comparison
 
-We solve instances with 30 to 100 facilities from QAPLib. Each method
-gets 3 random restarts and uses its default settings.
+To separate the effect of problem size from the effect of the instance
+family, we use two QAPLIB families that each come in several sizes:
+
+- `tai*a`: Taillard’s instances with uniformly random flows and
+  distances, and
+- `sko*`: the structured instances of Skorin-Kapov, where distances are
+  Manhattan distances between grid locations.
+
+Only symmetric instances can be used with
+[`qap()`](https://michael.hahsler.net/qap/reference/qap.md). Each method
+uses its default settings with 3 random restarts, and every instance is
+solved twice with different random numbers. We report the mean over
+these runs. For the larger instances the stored optimum is the best
+known value, so a gap is relative to that value.
 
 ``` r
 
-instances <- c("tai30a", "tai50a", "tai80a", "sko100a")
-reps <- 3
+instances <- data.frame(
+  instance = c(paste0("tai", c(20, 30, 40, 50, 60, 80, 100), "a"),
+               paste0("sko", c(42, 49, 56, 64, 72, 81, 90)), "sko100a"),
+  family = rep(c("tai*a", "sko*"), c(7, 8))
+)
+reps <- 3  # restarts per run
+runs <- 2  # independent runs per instance and method
 
-run <- function(p, method, ...) {
-  time <- system.time(a <- qap(p$A, p$B, method = method, ...))[["elapsed"]]
-  c(obj = unname(attr(a, "obj")), time = time)
+run <- function(p, method) {
+  t(replicate(runs, {
+    time <- system.time(a <- qap(p$A, p$B, method = method, rep = reps))[["elapsed"]]
+    c(obj = unname(attr(a, "obj")), time = time)
+  }))
 }
 
-res <- do.call(rbind, lapply(instances, function(f) {
+res <- do.call(rbind, lapply(seq_len(nrow(instances)), function(i) {
+  f <- instances$instance[i]
   p <- read_qaplib(system.file("qaplib", paste0(f, ".dat"), package = "qap"))
-  sa <- run(p, "SA", rep = reps)
-  ro <- run(p, "RoTS", rep = reps)
+  sa <- run(p, "SA")
+  ro <- run(p, "RoTS")
   data.frame(
     instance = f,
+    family = instances$family[i],
     n = nrow(p$A),
-    opt = p$opt,
-    SA_gap = (sa[["obj"]] - p$opt) / p$opt * 100,
-    RoTS_gap = (ro[["obj"]] - p$opt) / p$opt * 100,
-    SA_time = sa[["time"]],
-    RoTS_time = ro[["time"]]
+    SA_gap = mean((sa[, "obj"] - p$opt) / p$opt * 100),
+    RoTS_gap = mean((ro[, "obj"] - p$opt) / p$opt * 100),
+    # system.time() resolves 1 ms; avoid zeros on the log scale
+    SA_time = max(mean(sa[, "time"]), 0.001),
+    RoTS_time = max(mean(ro[, "time"]), 0.001)
   )
 }))
 ```
@@ -60,45 +84,94 @@ res <- do.call(rbind, lapply(instances, function(f) {
 ``` r
 
 knitr::kable(res, digits = 3, row.names = FALSE,
-  col.names = c("Instance", "n", "Optimum", "SA gap (%)", "RoTS gap (%)",
+  col.names = c("Instance", "Family", "n", "SA gap (%)", "RoTS gap (%)",
                 "SA time (s)", "RoTS time (s)"))
 ```
 
-| Instance |   n |  Optimum | SA gap (%) | RoTS gap (%) | SA time (s) | RoTS time (s) |
-|:---------|----:|---------:|-----------:|-------------:|------------:|--------------:|
-| tai30a   |  30 |  1818146 |      4.495 |        0.000 |       0.003 |         0.068 |
-| tai50a   |  50 |  4938796 |      5.799 |        1.475 |       0.003 |         0.306 |
-| tai80a   |  80 | 13499184 |      4.147 |        1.370 |       0.009 |         1.333 |
-| sko100a  | 100 |   152002 |      1.457 |        0.141 |       0.034 |         2.556 |
+| Instance | Family |   n | SA gap (%) | RoTS gap (%) | SA time (s) | RoTS time (s) |
+|:---------|:-------|----:|-----------:|-------------:|------------:|--------------:|
+| tai20a   | tai\*a |  20 |      4.525 |        0.283 |       0.002 |         0.019 |
+| tai30a   | tai\*a |  30 |      5.093 |        0.635 |       0.001 |         0.066 |
+| tai40a   | tai\*a |  40 |      4.374 |        1.139 |       0.001 |         0.149 |
+| tai50a   | tai\*a |  50 |      5.478 |        1.508 |       0.002 |         0.282 |
+| tai60a   | tai\*a |  60 |      4.530 |        1.596 |       0.004 |         0.488 |
+| tai80a   | tai\*a |  80 |      4.135 |        1.535 |       0.008 |         1.144 |
+| tai100a  | tai\*a | 100 |      3.314 |        1.278 |       0.023 |         2.216 |
+| sko42    | sko\*  |  42 |      2.214 |        0.025 |       0.002 |         0.172 |
+| sko49    | sko\*  |  49 |      2.741 |        0.098 |       0.003 |         0.268 |
+| sko56    | sko\*  |  56 |      2.017 |        0.232 |       0.005 |         0.397 |
+| sko64    | sko\*  |  64 |      2.612 |        0.118 |       0.006 |         0.603 |
+| sko72    | sko\*  |  72 |      1.938 |        0.234 |       0.011 |         0.836 |
+| sko81    | sko\*  |  81 |      1.458 |        0.214 |       0.019 |         1.180 |
+| sko90    | sko\*  |  90 |      1.354 |        0.171 |       0.021 |         1.619 |
+| sko100a  | sko\*  | 100 |      1.377 |        0.208 |       0.031 |         2.213 |
+
+Run times are means over the runs for all restarts of one call to
+[`qap()`](https://michael.hahsler.net/qap/reference/qap.md). Times below
+1 ms are shown as 1 ms.
 
 ``` r
 
 op <- par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
-matplot(res$n, res[, c("SA_gap", "RoTS_gap")], type = "b", pch = 1:2,
-        lty = 1, col = 1:2, xlab = "n", ylab = "gap above optimum (%)",
-        main = "Solution quality")
-legend("topleft", legend = c("SA", "RoTS"), pch = 1:2, col = 1:2, lty = 1)
-matplot(res$n, res[, c("SA_time", "RoTS_time")], type = "b", pch = 1:2,
-        lty = 1, col = 1:2, log = "y", xlab = "n", ylab = "seconds",
-        main = "Run time")
+cols <- c(SA = 1, RoTS = 2)
+pchs <- c("tai*a" = 1, "sko*" = 2)
+ltys <- c("tai*a" = 1, "sko*" = 2)
+
+plot_by_size <- function(what, ylab, main, log = "") {
+  y <- paste0(names(cols), "_", what)
+  r <- range(res[, y])
+  # leave headroom at the top for the legend
+  r[2] <- if (log == "y") r[2] * (r[2] / r[1])^0.35 else r[2] + 0.35 * diff(r)
+  plot(range(res$n), r, type = "n", log = log,
+       xlab = "n", ylab = ylab, main = main)
+  for (fam in names(pchs)) for (m in names(cols)) {
+    d <- res[res$family == fam, ]
+    lines(d$n, d[[paste0(m, "_", what)]], type = "b",
+          col = cols[m], pch = pchs[fam], lty = ltys[fam])
+  }
+  legend("top", bty = "n", cex = 0.8, ncol = 2,
+         legend = c("SA", "tai*a", "RoTS", "sko*"),
+         col = c(cols[1], 1, cols[2], 1), pch = c(NA, pchs[1], NA, pchs[2]),
+         lty = c(1, ltys[1], 1, ltys[2]))
+}
+
+plot_by_size("gap", "gap above optimum (%)", "Solution quality")
+plot_by_size("time", "seconds (log scale)", "Run time", log = "y")
 ```
 
-![Solution gap and run time of both solvers by instance
-size.](comparing_methods_files/figure-html/unnamed-chunk-4-1.png)
+![Solution gap and run time (log scale) of both solvers by instance size
+for the tai\*a and sko\*
+families.](comparing_methods_files/figure-html/unnamed-chunk-4-1.png)
 
 ``` r
 
 par(op)
 ```
 
-Simulated annealing finishes much faster, but its solutions are
-typically further from the optimum. The solution can be modestly
-improved by tuning (increasing) `ft` and `maxsteps`.
+Simulated annealing finishes in milliseconds, even for 100 facilities,
+and robust tabu search is roughly 50 to 300 times slower for 30 or more
+facilities. The price is solution quality: SA is 1.4 to 5.5% above the
+optimum, while RoTS stays within about 1.6% on the random `tai*a`
+instances and within 0.3% on the structured `sko*` instances.
 
-Robust tabu search spends more time and finds better solutions. Its cost
-per iteration grows with the number of swap moves, which is quadratic in
-`n`, and its default number of iterations grows linearly with `n`. Its
-run time therefore grows roughly cubically with `n`.
+The gap of SA does **not** grow with the problem size. On the random
+`tai*a` instances it fluctuates between 4 and 5.5% for up to 60
+facilities and is lower for the largest instances. On the `sko*` family
+it decreases from about 2.5% to about 1.4%. The gap of RoTS grows from
+the smallest `tai*a` instances to about 60 facilities and then levels
+off. With only two runs per instance the curves are noisy, so
+single-instance differences of a few tenths of a percent should not be
+over-interpreted. The difference between the two families is much larger
+than the effect of the size within a family: the structured `sko*`
+instances are easier for both heuristics than the random `tai*a`
+instances.
+
+The solution of SA can be modestly improved by tuning (increasing) `ft`
+and `maxsteps`.
+
+The run time of RoTS grows roughly cubically with `n`. Its cost per
+iteration grows with the number of swap moves, which is quadratic in
+`n`, and its default number of iterations grows linearly with `n`.
 
 Larger QAPLIB instances such as `tai256c` (256 facilities) can be added
 to `instances`, but a single tabu search restart then takes tens of
@@ -119,14 +192,19 @@ seconds, so we leave them out to keep this vignette fast to build.
 
 ## References
 
-- Hahsler M (2026). *qap: Heuristics for the Quadratic Assignment
-  Problem (QAP)*. <doi:10.32614/CRAN.package.qap>
-  <https://doi.org/10.32614/CRAN.package.qap>. R package version 0.2-1,
-  <https://CRAN.R-project.org/package=qap>.
-- Burkard, R. E. and Rendl, F. (1984). A thermodynamically motivated
-  simulation procedure for combinatorial optimization problems.
-  *European Journal of Operational Research,* 17(2), 169-174.
-  <https://doi.org/10.1016/0377-2217(84)90231-5>
-- Taillard, E. (1991). Robust taboo search for the quadratic assignment
-  problem. *Parallel Computing,* 17(4-5), 443-455.
-  <https://doi.org/10.1016/S0167-8191(05)80147-4>
+Burkard, Rainer E., Stefan E. Karisch, and Franz Rendl. 1997. “QAPLIB –
+a Quadratic Assignment Problem Library.” *Journal of Global
+Optimization* 10 (4): 391–403.
+<https://doi.org/10.1023/A:1008293323270>.
+
+Burkard, Rainer E., and Franz Rendl. 1984. “A Thermodynamically
+Motivated Simulation Procedure for Combinatorial Optimization Problems.”
+*European Journal of Operational Research* 17 (2): 169–74.
+<https://doi.org/10.1016/0377-2217(84)90231-5>.
+
+Hahsler, Michael. 2026. *Qap: Heuristics for the Quadratic Assignment
+Problem (QAP)*. <https://doi.org/10.32614/CRAN.package.qap>.
+
+Taillard, Éric. 1991. “Robust Taboo Search for the Quadratic Assignment
+Problem.” *Parallel Computing* 17 (4–5): 443–55.
+<https://doi.org/10.1016/S0167-8191(05)80147-4>.

@@ -74,28 +74,27 @@
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>This package implements heuristics for the <a href="https://en.wikipedia.org/wiki/Quadratic_assignment_problem" class="external-link">Quadratic Assignment Problem (QAP)</a>. The QAP was introduced as a facility location problem in operations research (Koopmans and Beckmann, 1957). It also has applications in data analysis, including cluster analysis and seriation (Hubert and Schultz, 1976).</p>
+<p>This package implements heuristics for the <a href="https://en.wikipedia.org/wiki/Quadratic_assignment_problem" class="external-link">Quadratic Assignment Problem (QAP)</a>. The QAP was introduced as a facility location problem in operations research (<a href="#ref-Koopmans1957">Koopmans and Beckmann 1957</a>). It also has applications in data analysis, including cluster analysis and seriation (<a href="#ref-Hubert1976">Hubert and Schultz 1976</a>).</p>
 <p>The problem is NP-hard, and the package implements two heuristics:</p>
 <ul>
 <li>
-<strong>Simulated annealing</strong> described in Burkard and Rendl (1984)</li>
+<strong>Simulated annealing</strong> described in Burkard and Rendl (<a href="#ref-Burkard1984">1984</a>)</li>
 <li>
-<strong>Robust tabu search</strong> described in Taillard (1991)</li>
+<strong>Robust tabu search</strong> described in Taillard (<a href="#ref-Taillard1991">1991</a>)</li>
 </ul>
-<p>The package also contains a copy of the problem instances and solutions from <a href="https://coral.ise.lehigh.edu/data-sets/qaplib/" class="external-link">QAPLIB</a>.</p>
+<p>The package also contains a copy of the problem instances and solutions from <a href="https://coral.ise.lehigh.edu/data-sets/qaplib/" class="external-link">QAPLIB</a> (<a href="#ref-Burkard1997">Burkard, Karisch, and Rendl 1997</a>).</p>
 <p>The following R packages use <code>qap</code>: <a href="https://CRAN.R-project.org/package=seriation" class="external-link">seriation</a></p>
 <p>To cite package ‘qap’ in publications use:</p>
 <blockquote>
-<p>Hahsler M (2026). <em>qap: Heuristics for the Quadratic Assignment Problem (QAP)</em>. <a href="doi:10.32614/CRAN.package.qap" class="uri">doi:10.32614/CRAN.package.qap</a> <a href="https://doi.org/10.32614/CRAN.package.qap" class="external-link uri">https://doi.org/10.32614/CRAN.package.qap</a>. R package version 0.2-0, <a href="https://CRAN.R-project.org/package=qap" class="external-link uri">https://CRAN.R-project.org/package=qap</a>.</p>
+<p>Hahsler M (????). <em>qap: Heuristics for the Quadratic Assignment Problem (QAP)</em>. <a href="doi:10.32614/CRAN.package.qap" class="uri">doi:10.32614/CRAN.package.qap</a> <a href="https://doi.org/10.32614/CRAN.package.qap" class="external-link uri">https://doi.org/10.32614/CRAN.package.qap</a>. R package version 0.2-1, <a href="https://CRAN.R-project.org/package=qap" class="external-link uri">https://CRAN.R-project.org/package=qap</a>.</p>
 </blockquote>
 <div class="sourceCode" id="cb1"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="sc">@</span>Manual{,</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  title <span class="ot">=</span> {qap<span class="sc">:</span> Heuristics <span class="cf">for</span> the Quadratic Assignment <span class="fu">Problem</span> (QAP)},</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  author <span class="ot">=</span> {Michael Hahsler},</span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  note <span class="ot">=</span> {R package version <span class="fl">0.2</span><span class="dv">-0</span>},</span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>CRAN.R<span class="sc">-</span>project.org<span class="sc">/</span>package<span class="ot">=</span>qap},</span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.32614</span><span class="sc">/</span>CRAN.package.qap},</span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>}</span></code></pre></div>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  note <span class="ot">=</span> {R package version <span class="fl">0.2</span><span class="dv">-1</span>},</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>CRAN.R<span class="sc">-</span>project.org<span class="sc">/</span>package<span class="ot">=</span>qap},</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.32614</span><span class="sc">/</span>CRAN.package.qap},</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -103,7 +102,7 @@
 <p><strong>Stable CRAN version:</strong> Install from within R with</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"qap"</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Current development version:</strong> Install from <a href="https://mhahsler.r-universe.dev/qap" class="external-link">r-universe.</a></p>
+<p><strong>Current development version:</strong> Install from <a href="https://mhahsler.r-universe.dev/qap" class="external-link">r-universe</a> with</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"qap"</span>,</span>
 <span>    repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://mhahsler.r-universe.dev"</span>,</span>
@@ -148,17 +147,23 @@
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<ul>
-<li>Hahsler M (2026). <em>qap: Heuristics for the Quadratic Assignment Problem (QAP)</em>. <a href="doi:10.32614/CRAN.package.qap" class="uri">doi:10.32614/CRAN.package.qap</a> <a href="https://doi.org/10.32614/CRAN.package.qap" class="external-link uri">https://doi.org/10.32614/CRAN.package.qap</a>. R package version 0.2-0, <a href="https://CRAN.R-project.org/package=qap" class="external-link uri">https://CRAN.R-project.org/package=qap</a>.</li>
-<li>R.E. Burkard and F. Rendl (1984). A thermodynamically motivated simulation procedure for combinatorial optimization problems. <em>European Journal of Operational Research,</em> 17(2):169-174. <a href="https://doi.org/10.1016/0377-2217(84)90231-5" class="external-link uri">https://doi.org/10.1016/0377-2217(84)90231-5</a>
-</li>
-<li>Taillard, E. (1991). Robust taboo search for the quadratic assignment problem. <em>Parallel Computing,</em> 17(4-5), 443-455. <a href="https://doi.org/10.1016/S0167-8191(05)80147-4" class="external-link uri">https://doi.org/10.1016/S0167-8191(05)80147-4</a>
-</li>
-<li>Koopmans TC, Beckmann M (1957). Assignment problems and the location of economic activities. <em>Econometrica</em> 25(1):53-76. <a href="https://doi.org/10.2307/1907742" class="external-link uri">https://doi.org/10.2307/1907742</a>
-</li>
-<li>Hubert, L., and Schultz, J. (1976). Quadratic assignment as a general data analysis strategy. <em>British Journal of Mathematical and Statistical Psychology,</em> 29(2), 190–241. <a href="https://doi.org/10.1111/j.2044-8317.1976.tb00714.x" class="external-link uri">https://doi.org/10.1111/j.2044-8317.1976.tb00714.x</a>
-</li>
-</ul>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Burkard1997" class="csl-entry">
+Burkard, Rainer E., Stefan E. Karisch, and Franz Rendl. 1997. “QAPLIB – a Quadratic Assignment Problem Library.” <em>Journal of Global Optimization</em> 10 (4): 391–403. <a href="https://doi.org/10.1023/A:1008293323270" class="external-link uri">https://doi.org/10.1023/A:1008293323270</a>.
+</div>
+<div id="ref-Burkard1984" class="csl-entry">
+Burkard, Rainer E., and Franz Rendl. 1984. “A Thermodynamically Motivated Simulation Procedure for Combinatorial Optimization Problems.” <em>European Journal of Operational Research</em> 17 (2): 169–74. <a href="https://doi.org/10.1016/0377-2217(84)90231-5" class="external-link uri">https://doi.org/10.1016/0377-2217(84)90231-5</a>.
+</div>
+<div id="ref-Hubert1976" class="csl-entry">
+Hubert, Lawrence, and James Schultz. 1976. “Quadratic Assignment as a General Data Analysis Strategy.” <em>British Journal of Mathematical and Statistical Psychology</em> 29 (2): 190–241. <a href="https://doi.org/10.1111/j.2044-8317.1976.tb00714.x" class="external-link uri">https://doi.org/10.1111/j.2044-8317.1976.tb00714.x</a>.
+</div>
+<div id="ref-Koopmans1957" class="csl-entry">
+Koopmans, Tjalling C., and Martin Beckmann. 1957. “Assignment Problems and the Location of Economic Activities.” <em>Econometrica</em> 25 (1): 53–76. <a href="https://doi.org/10.2307/1907742" class="external-link uri">https://doi.org/10.2307/1907742</a>.
+</div>
+<div id="ref-Taillard1991" class="csl-entry">
+Taillard, Éric. 1991. “Robust Taboo Search for the Quadratic Assignment Problem.” <em>Parallel Computing</em> 17 (4–5): 443–55. <a href="https://doi.org/10.1016/S0167-8191(05)80147-4" class="external-link uri">https://doi.org/10.1016/S0167-8191(05)80147-4</a>.
+</div>
+</div>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

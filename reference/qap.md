@@ -58,7 +58,9 @@ objective can be written as
 
 where \\\Pi\\ is the set of all valid \\n \times n\\ permutation
 matrices. Note that for symmetric distances, the distance matrix \\B\\
-does not need to be transposed.
+does not need to be transposed. Entries of \\A\\ and \\B\\ may be
+negative; the objective is then still the sum of flows times distances,
+and the heuristics minimize it.
 
 The QAP originated as a facility location problem (Koopmans and
 Beckmann, 1957) and also has applications in data analysis (Hubert and
@@ -227,8 +229,8 @@ a <- qap(p$A, p$B, method = "RoTS", rep = 5, verbose = TRUE)
 #>   rep   best_obj  current_obj  best_iter   aspired     time
 #>     1       1652         1652         26         1   0.001s
 #>     2       1652         1660         89         2   0.001s
-#>     3       1652         1652        837         3   0.001s
-#>     4       1652         1652         12         0   0.002s
+#>     3       1652         1652        837         3   0.002s
+#>     4       1652         1652         12         0   0.001s
 #>     5       1652         1652         45         3   0.001s
 a
 #>  [1]  3 10 11  2 12  5  6  7  8  1  4  9
