@@ -27,7 +27,9 @@
 #' \deqn{\min_{X \in \Pi}\; \mathrm{tr}(AXB^TX^T)}{min_(X in Pi) tr(AXB'X')}
 #'
 #' where \eqn{\Pi}{Pi} is the set of all valid \eqn{n \times n}{n x n} permutation matrices.
-#' Note that for symmetric distances, the distance matrix \eqn{B} does not need to be transposed. 
+#' Note that for symmetric distances, the distance matrix \eqn{B} does not need to be transposed.
+#' Entries of \eqn{A} and \eqn{B} may be negative; the objective is then still
+#' the sum of flows times distances, and the heuristics minimize it.
 #'
 #' The QAP originated as a facility location problem (Koopmans and Beckmann,
 #' 1957) and also has applications in data analysis (Hubert and Schultz, 1976).

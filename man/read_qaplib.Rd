@@ -31,6 +31,11 @@ p
 dir(system.file("qaplib", package = "qap"), pattern = "\\\\.dat$")
 }
 \references{
-Burkard, R. E., Çela, E., Karisch, S. E., and Rendl, F.
-\href{https://coral.ise.lehigh.edu/data-sets/qaplib/}{QAPLIB: A Quadratic Assignment Problem Library}.
+Burkard, R. E., Karisch, S. E., and Rendl, F. (1997). QAPLIB -- A quadratic
+assignment problem library. \emph{Journal of Global Optimization}, 10(4),
+391-403. \doi{10.1023/A:1008293323270}
+
+Burkard, R. E., \enc{Çela}{Cela}, E., Karisch, S. E., and Rendl, F.
+\href{https://coral.ise.lehigh.edu/data-sets/qaplib/}{QAPLIB: A Quadratic Assignment Problem Library}
+(online library).
 }

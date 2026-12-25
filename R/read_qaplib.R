@@ -13,8 +13,14 @@
 #'   `solution` (a known solution, if available), and `opt` (its objective
 #'   value, if available). The last two components are `NULL` when no solution
 #'   file exists.
-#' @references Burkard, R. E., Çela, E., Karisch, S. E., and Rendl, F.
-#'   [QAPLIB: A Quadratic Assignment Problem Library](https://coral.ise.lehigh.edu/data-sets/qaplib/).
+#' @references
+#' Burkard, R. E., Karisch, S. E., and Rendl, F. (1997). QAPLIB -- A quadratic
+#' assignment problem library. \emph{Journal of Global Optimization}, 10(4),
+#' 391-403. \doi{10.1023/A:1008293323270}
+#'
+#' Burkard, R. E., \enc{Çela}{Cela}, E., Karisch, S. E., and Rendl, F.
+#' [QAPLIB: A Quadratic Assignment Problem Library](https://coral.ise.lehigh.edu/data-sets/qaplib/)
+#' (online library).
 #' @examples
 #' p <- read_qaplib(system.file("qaplib", "had12.dat", package = "qap"))
 #' p

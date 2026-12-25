@@ -1,5 +1,7 @@
 ---
 output: github_document
+bibliography: vignettes/qap.bib
+link-citations: yes
 ---
 
 ```{r echo=FALSE, results = 'asis'}
@@ -13,17 +15,17 @@ pkg_title(pkg)
 
 This package implements heuristics for the [Quadratic Assignment Problem (QAP)](https://en.wikipedia.org/wiki/Quadratic_assignment_problem).
 The QAP was introduced as a facility location problem in operations research
-(Koopmans and Beckmann, 1957).
+[@Koopmans1957].
 It also has applications in data analysis, including cluster analysis and seriation
-(Hubert and Schultz, 1976).
+[@Hubert1976].
 
 The problem is NP-hard, and the package implements two heuristics: 
 
-* __Simulated annealing__ described in Burkard and Rendl (1984)
-* __Robust tabu search__ described in Taillard (1991)
+* __Simulated annealing__ described in @Burkard1984
+* __Robust tabu search__ described in @Taillard1991
 
 The package also contains a copy of the problem instances and solutions
-from [QAPLIB](https://coral.ise.lehigh.edu/data-sets/qaplib/).
+from [QAPLIB](https://coral.ise.lehigh.edu/data-sets/qaplib/) [@Burkard1997].
 
 
 ```{r echo=FALSE, results = 'asis'}
@@ -64,19 +66,3 @@ a
 ```
 
 ## References
-
-* 
-```{r results="asis", echo = FALSE} 
-  print(citation("qap"), style = "text")
-```
-* R.E. Burkard and F. Rendl (1984). A thermodynamically motivated simulation procedure for combinatorial optimization problems. _European Journal of Operational Research,_ 17(2):169-174.
-  https://doi.org/10.1016/0377-2217(84)90231-5
-* Taillard, E. (1991). Robust taboo search for the quadratic assignment problem.
-  _Parallel Computing,_ 17(4-5), 443-455.
-  https://doi.org/10.1016/S0167-8191(05)80147-4
-* Koopmans TC, Beckmann M (1957). Assignment problems and the location of economic activities. _Econometrica_ 25(1):53-76.
-  https://doi.org/10.2307/1907742
-* Hubert, L., and Schultz, J. (1976). Quadratic assignment as a general data analysis strategy. 
-  _British Journal of Mathematical and Statistical Psychology,_ 29(2), 190–241. 
-  https://doi.org/10.1111/j.2044-8317.1976.tb00714.x
-
