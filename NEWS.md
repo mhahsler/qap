@@ -1,4 +1,4 @@
-# qap 0.2.1 (unreleased)
+# qap 0.2.1 (2026-12-26)
 
 * `qap()` now accepts matrices with negative entries. The simulated annealing start temperature no longer assumes nonnegative values.
 * Best solution found now also includes the starting permutation.

@@ -159,7 +159,7 @@
 #' a
 #' cat("optimality gap:", (attr(a, "obj") - p$opt) / p$opt * 100, "%")
 #' @export
-#' @useDynLib qap
+#' @useDynLib qap, .registration = TRUE
 qap <- function(A, B, method = NULL, ...) {
   if(is.null(method)) method <- "SA"
 

@@ -1,7 +1,7 @@
 Package: qap
 Title: Heuristics for the Quadratic Assignment Problem (QAP)
 Version: 0.2-1
-Date: 2026-xx-xx
+Date: 2026-12-26
 Authors@R: c(
     person("Michael", "Hahsler", role = c("aut", "cre", "cph"),
 	email = "mhahsler@lyle.smu.edu",
@@ -16,4 +16,4 @@ BugReports: https://github.com/mhahsler/qap/issues
 License: GPL-3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
