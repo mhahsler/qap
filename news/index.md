@@ -1,6 +1,6 @@
 # Changelog
 
-## qap 0.2.1 (unreleased)
+## qap 0.2.1 (2026-12-26)
 
 - [`qap()`](https://michael.hahsler.net/qap/reference/qap.md) now
   accepts matrices with negative entries. The simulated annealing start

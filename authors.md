@@ -12,7 +12,7 @@
 Source:
 [`inst/CITATION`](https://github.com/mhahsler/qap/blob/master/inst/CITATION)
 
-Hahsler M (????). *qap: Heuristics for the Quadratic Assignment Problem
+Hahsler M (2026). *qap: Heuristics for the Quadratic Assignment Problem
 (QAP)*.
 [doi:10.32614/CRAN.package.qap](https://doi.org/10.32614/CRAN.package.qap).
 R package version 0.2-1, <https://CRAN.R-project.org/package=qap>.
@@ -20,6 +20,7 @@ R package version 0.2-1, <https://CRAN.R-project.org/package=qap>.
     @Manual{,
       title = {qap: Heuristics for the Quadratic Assignment Problem (QAP)},
       author = {Michael Hahsler},
+      year = {2026},
       note = {R package version 0.2-1},
       url = {https://CRAN.R-project.org/package=qap},
       doi = {10.32614/CRAN.package.qap},
