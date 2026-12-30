@@ -33,7 +33,7 @@
 #'
 #' The QAP originated as a facility location problem (Koopmans and Beckmann,
 #' 1957) and also has applications in data analysis (Hubert and Schultz, 1976).
-#' It is NP-hard. Two heuristics are available.
+#' The problem is NP-hard. Two heuristics are available:
 #'
 #' ## Simulated Annealing
 #' 

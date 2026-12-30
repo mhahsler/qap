@@ -11,7 +11,7 @@ Description: Implements search heuristics for the Quadratic Assignment Problem (
 Repository: CRAN
 Suggests: knitr, rmarkdown, testthat
 VignetteBuilder: knitr
-URL: https://github.com/mhahsler/qap, https://michael.hahsler.net/qap/
+URL: https://michael.hahsler.net/qap/
 BugReports: https://github.com/mhahsler/qap/issues
 License: GPL-3
 Encoding: UTF-8

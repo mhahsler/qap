@@ -27,15 +27,15 @@ The problem is NP-hard, and the package implements two heuristics:
   ([1991](#ref-Taillard1991))
 
 The package also contains a copy of the problem instances and solutions
-from [QAPLIB](https://coral.ise.lehigh.edu/data-sets/qaplib/) ([Burkard,
-Karisch, and Rendl 1997](#ref-Burkard1997)).
+from [QAPLIB](https://coral.ise.lehigh.edu/data-sets/qaplib/) ([Burkard
+et al. 1997](#ref-Burkard1997)).
 
 The following R packages use `qap`:
 [seriation](https://CRAN.R-project.org/package=seriation)
 
 To cite package ‘qap’ in publications use:
 
-> Hahsler M (????). *qap: Heuristics for the Quadratic Assignment
+> Hahsler M (2026). *qap: Heuristics for the Quadratic Assignment
 > Problem (QAP)*. <doi:10.32614/CRAN.package.qap>
 > <https://doi.org/10.32614/CRAN.package.qap>. R package version 0.2-1,
 > <https://CRAN.R-project.org/package=qap>.
@@ -43,6 +43,7 @@ To cite package ‘qap’ in publications use:
     @Manual{,
       title = {qap: Heuristics for the Quadratic Assignment Problem (QAP)},
       author = {Michael Hahsler},
+      year = {2026},
       note = {R package version 0.2-1},
       url = {https://CRAN.R-project.org/package=qap},
       doi = {10.32614/CRAN.package.qap},
