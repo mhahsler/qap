@@ -64,7 +64,7 @@ and the heuristics minimize it.
 
 The QAP originated as a facility location problem (Koopmans and
 Beckmann, 1957) and also has applications in data analysis (Hubert and
-Schultz, 1976). It is NP-hard. Two heuristics are available.
+Schultz, 1976). The problem is NP-hard. Two heuristics are available:
 
 ### Simulated Annealing
 
@@ -210,7 +210,7 @@ a <- qap(p$A, p$B, verbose = TRUE, rep = 5)
 #> Simulated annealing heuristic by Burkard and Rendl.
 #> Parameters: n = 12, rep = 5, miter = 24, fiter = 1.1, ft = 0.5, maxsteps = 50
 #>   rep   best_obj  current_obj  steps   final_temp     time
-#>     1       1684         1684     11        1.844   0.000s
+#>     1       1684         1684     11        1.844   0.001s
 #>     2       1678         1678     12        0.922   0.000s
 #>     3       1660         1660     12        0.922   0.000s
 #>     4       1654         1654     12        0.922   0.000s
@@ -227,9 +227,9 @@ a <- qap(p$A, p$B, method = "RoTS", rep = 5, verbose = TRUE)
 #> Robust tabu search by Taillard.
 #> Parameters: n = 12, rep = 5, iter = 1200, tenure = 12, aspiration = 720
 #>   rep   best_obj  current_obj  best_iter   aspired     time
-#>     1       1652         1652         26         1   0.001s
+#>     1       1652         1652         26         1   0.002s
 #>     2       1652         1660         89         2   0.001s
-#>     3       1652         1652        837         3   0.001s
+#>     3       1652         1652        837         3   0.002s
 #>     4       1652         1652         12         0   0.001s
 #>     5       1652         1652         45         3   0.001s
 a

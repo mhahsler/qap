@@ -40,7 +40,7 @@ robust tabu search heuristic. qap.obj() calculates the objective value of an ass
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Solve a Quadratic Assignment Problem</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/qap/blob/qap_0.2.1/R/qap.R" class="external-link"><code>R/qap.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/qap/blob/master/R/qap.R" class="external-link"><code>R/qap.R</code></a></small>
       <div class="d-none name"><code>qap.Rd</code></div>
     </div>
 
@@ -108,7 +108,7 @@ Entries of \(A\) and \(B\) may be negative; the objective is then still
 the sum of flows times distances, and the heuristics minimize it.</p>
 <p>The QAP originated as a facility location problem (Koopmans and Beckmann,
 1957) and also has applications in data analysis (Hubert and Schultz, 1976).
-It is NP-hard. Two heuristics are available.</p><div class="section">
+The problem is NP-hard. Two heuristics are available:</p><div class="section">
 <h3 id="simulated-annealing">Simulated Annealing<a class="anchor" aria-label="anchor" href="#simulated-annealing"></a></h3>
 
 
@@ -248,7 +248,7 @@ Psychology</em>, 29(2), 190-241.
 <span class="r-out co"><span class="r-pr">#&gt;</span> Simulated annealing heuristic by Burkard and Rendl.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Parameters: n = 12, rep = 5, miter = 24, fiter = 1.1, ft = 0.5, maxsteps = 50</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   rep   best_obj  current_obj  steps   final_temp     time</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     1       1684         1684     11        1.844   0.000s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     1       1684         1684     11        1.844   0.001s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     2       1678         1678     12        0.922   0.000s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     3       1660         1660     12        0.922   0.000s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     4       1654         1654     12        0.922   0.000s</span>
@@ -265,9 +265,9 @@ Psychology</em>, 29(2), 190-241.
 <span class="r-out co"><span class="r-pr">#&gt;</span> Robust tabu search by Taillard.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Parameters: n = 12, rep = 5, iter = 1200, tenure = 12, aspiration = 720</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   rep   best_obj  current_obj  best_iter   aspired     time</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     1       1652         1652         26         1   0.001s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     1       1652         1652         26         1   0.002s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     2       1652         1660         89         2   0.001s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     3       1652         1652        837         3   0.001s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     3       1652         1652        837         3   0.002s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     4       1652         1652         12         0   0.001s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     5       1652         1652         45         3   0.001s</span>
 <span class="r-in"><span><span class="va">a</span></span></span>

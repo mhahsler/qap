@@ -82,19 +82,20 @@
 <li>
 <strong>Robust tabu search</strong> described in Taillard (<a href="#ref-Taillard1991">1991</a>)</li>
 </ul>
-<p>The package also contains a copy of the problem instances and solutions from <a href="https://coral.ise.lehigh.edu/data-sets/qaplib/" class="external-link">QAPLIB</a> (<a href="#ref-Burkard1997">Burkard, Karisch, and Rendl 1997</a>).</p>
+<p>The package also contains a copy of the problem instances and solutions from <a href="https://coral.ise.lehigh.edu/data-sets/qaplib/" class="external-link">QAPLIB</a> (<a href="#ref-Burkard1997">Burkard et al. 1997</a>).</p>
 <p>The following R packages use <code>qap</code>: <a href="https://CRAN.R-project.org/package=seriation" class="external-link">seriation</a></p>
 <p>To cite package ‘qap’ in publications use:</p>
 <blockquote>
-<p>Hahsler M (????). <em>qap: Heuristics for the Quadratic Assignment Problem (QAP)</em>. <a href="doi:10.32614/CRAN.package.qap" class="uri">doi:10.32614/CRAN.package.qap</a> <a href="https://doi.org/10.32614/CRAN.package.qap" class="external-link uri">https://doi.org/10.32614/CRAN.package.qap</a>. R package version 0.2-1, <a href="https://CRAN.R-project.org/package=qap" class="external-link uri">https://CRAN.R-project.org/package=qap</a>.</p>
+<p>Hahsler M (2026). <em>qap: Heuristics for the Quadratic Assignment Problem (QAP)</em>. <a href="doi:10.32614/CRAN.package.qap" class="uri">doi:10.32614/CRAN.package.qap</a> <a href="https://doi.org/10.32614/CRAN.package.qap" class="external-link uri">https://doi.org/10.32614/CRAN.package.qap</a>. R package version 0.2-1, <a href="https://CRAN.R-project.org/package=qap" class="external-link uri">https://CRAN.R-project.org/package=qap</a>.</p>
 </blockquote>
 <div class="sourceCode" id="cb1"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="sc">@</span>Manual{,</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  title <span class="ot">=</span> {qap<span class="sc">:</span> Heuristics <span class="cf">for</span> the Quadratic Assignment <span class="fu">Problem</span> (QAP)},</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  author <span class="ot">=</span> {Michael Hahsler},</span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  note <span class="ot">=</span> {R package version <span class="fl">0.2</span><span class="dv">-1</span>},</span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>CRAN.R<span class="sc">-</span>project.org<span class="sc">/</span>package<span class="ot">=</span>qap},</span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.32614</span><span class="sc">/</span>CRAN.package.qap},</span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>}</span></code></pre></div>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  note <span class="ot">=</span> {R package version <span class="fl">0.2</span><span class="dv">-1</span>},</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>CRAN.R<span class="sc">-</span>project.org<span class="sc">/</span>package<span class="ot">=</span>qap},</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.32614</span><span class="sc">/</span>CRAN.package.qap},</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -113,7 +114,7 @@
 </h2>
 <p>We load the <code>had20</code> QAPLIB problem. It contains flow and distance matrices, a known optimal solution, and its objective value.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/mhahsler/qap" class="external-link">qap</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://michael.hahsler.net/qap/">qap</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1000</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/read_qaplib.html">read_qaplib</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"qaplib"</span>, <span class="st">"had20.dat"</span>, package <span class="op">=</span> <span class="st">"qap"</span><span class="op">)</span><span class="op">)</span></span>

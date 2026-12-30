@@ -68,7 +68,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Comparing the Simulated Annealing and Robust Tabu Search Solvers</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/qap/blob/qap_0.2.1/vignettes/comparing_methods.Rmd" class="external-link"><code>vignettes/comparing_methods.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/qap/blob/master/vignettes/comparing_methods.Rmd" class="external-link"><code>vignettes/comparing_methods.Rmd</code></a></small>
       <div class="d-none name"><code>comparing_methods.Rmd</code></div>
     </div>
 
@@ -97,7 +97,7 @@ seed, so your numbers will differ from those shown here. Each comparison
 below is a single seeded run on a small set of instances, so it
 illustrates typical behavior rather than being a rigorous benchmark.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/mhahsler/qap" class="external-link">qap</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://michael.hahsler.net/qap/">qap</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2024</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -182,7 +182,7 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">4.525</td>
 <td align="right">0.283</td>
 <td align="right">0.002</td>
-<td align="right">0.015</td>
+<td align="right">0.020</td>
 </tr>
 <tr class="even">
 <td align="left">tai30a</td>
@@ -190,8 +190,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">30</td>
 <td align="right">5.093</td>
 <td align="right">0.635</td>
-<td align="right">0.001</td>
-<td align="right">0.049</td>
+<td align="right">0.002</td>
+<td align="right">0.068</td>
 </tr>
 <tr class="odd">
 <td align="left">tai40a</td>
@@ -200,7 +200,7 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">4.374</td>
 <td align="right">1.139</td>
 <td align="right">0.002</td>
-<td align="right">0.121</td>
+<td align="right">0.157</td>
 </tr>
 <tr class="even">
 <td align="left">tai50a</td>
@@ -208,8 +208,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">50</td>
 <td align="right">5.478</td>
 <td align="right">1.508</td>
-<td align="right">0.002</td>
-<td align="right">0.237</td>
+<td align="right">0.003</td>
+<td align="right">0.306</td>
 </tr>
 <tr class="odd">
 <td align="left">tai60a</td>
@@ -217,8 +217,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">60</td>
 <td align="right">4.530</td>
 <td align="right">1.596</td>
-<td align="right">0.004</td>
-<td align="right">0.412</td>
+<td align="right">0.005</td>
+<td align="right">0.561</td>
 </tr>
 <tr class="even">
 <td align="left">tai80a</td>
@@ -226,8 +226,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">80</td>
 <td align="right">4.135</td>
 <td align="right">1.535</td>
-<td align="right">0.008</td>
-<td align="right">1.000</td>
+<td align="right">0.010</td>
+<td align="right">1.322</td>
 </tr>
 <tr class="odd">
 <td align="left">tai100a</td>
@@ -235,8 +235,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">100</td>
 <td align="right">3.314</td>
 <td align="right">1.278</td>
-<td align="right">0.025</td>
-<td align="right">1.979</td>
+<td align="right">0.030</td>
+<td align="right">2.576</td>
 </tr>
 <tr class="even">
 <td align="left">sko42</td>
@@ -244,8 +244,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">42</td>
 <td align="right">2.214</td>
 <td align="right">0.025</td>
-<td align="right">0.002</td>
-<td align="right">0.141</td>
+<td align="right">0.003</td>
+<td align="right">0.186</td>
 </tr>
 <tr class="odd">
 <td align="left">sko49</td>
@@ -253,8 +253,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">49</td>
 <td align="right">2.741</td>
 <td align="right">0.098</td>
-<td align="right">0.003</td>
-<td align="right">0.224</td>
+<td align="right">0.004</td>
+<td align="right">0.289</td>
 </tr>
 <tr class="even">
 <td align="left">sko56</td>
@@ -262,8 +262,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">56</td>
 <td align="right">2.017</td>
 <td align="right">0.232</td>
-<td align="right">0.004</td>
-<td align="right">0.335</td>
+<td align="right">0.005</td>
+<td align="right">0.435</td>
 </tr>
 <tr class="odd">
 <td align="left">sko64</td>
@@ -271,8 +271,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">64</td>
 <td align="right">2.612</td>
 <td align="right">0.118</td>
-<td align="right">0.005</td>
-<td align="right">0.534</td>
+<td align="right">0.007</td>
+<td align="right">0.691</td>
 </tr>
 <tr class="even">
 <td align="left">sko72</td>
@@ -280,8 +280,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">72</td>
 <td align="right">1.938</td>
 <td align="right">0.234</td>
-<td align="right">0.011</td>
-<td align="right">0.713</td>
+<td align="right">0.013</td>
+<td align="right">0.920</td>
 </tr>
 <tr class="odd">
 <td align="left">sko81</td>
@@ -289,8 +289,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">81</td>
 <td align="right">1.458</td>
 <td align="right">0.214</td>
-<td align="right">0.019</td>
-<td align="right">1.032</td>
+<td align="right">0.023</td>
+<td align="right">1.347</td>
 </tr>
 <tr class="even">
 <td align="left">sko90</td>
@@ -298,8 +298,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">90</td>
 <td align="right">1.354</td>
 <td align="right">0.171</td>
-<td align="right">0.022</td>
-<td align="right">1.413</td>
+<td align="right">0.026</td>
+<td align="right">1.823</td>
 </tr>
 <tr class="odd">
 <td align="left">sko100a</td>
@@ -307,8 +307,8 @@ best known value, so a gap is relative to that value.</p>
 <td align="right">100</td>
 <td align="right">1.377</td>
 <td align="right">0.208</td>
-<td align="right">0.033</td>
-<td align="right">1.970</td>
+<td align="right">0.040</td>
+<td align="right">2.553</td>
 </tr>
 </tbody>
 </table>
